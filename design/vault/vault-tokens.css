@@ -1,0 +1,170 @@
+/* ─────────────────────────────────────────────────────────────
+   Vault (by martzmakes) — design tokens
+   Inherits the martzmakes system structure; Vault overrides the
+   accent with brass, which sits beside Obsidian's violet (#7F6DF2)
+   as a complement instead of a neighbour.
+   Dark is the default. Set data-theme="light" on <html> or any
+   container to switch. No external fonts: system stacks only.
+   ───────────────────────────────────────────────────────────── */
+
+:root, [data-theme="dark"] {
+  color-scheme: dark;
+  --brand-name: "Vault";
+
+  /* Surfaces — near-black, cool shift (hue ~220) */
+  --bg-0:        #07090C;
+  --bg-1:        #0B0E13;
+  --surface-1:   #11151C;
+  --surface-2:   #171C25;
+  --surface-3:   #1E2430;
+  --surface-4:   #262D3B;
+
+  /* Hairlines */
+  --line-1:      rgba(255,255,255,0.06);
+  --line-2:      rgba(255,255,255,0.10);
+  --line-3:      rgba(255,255,255,0.16);
+  --line-strong: rgba(255,255,255,0.24);
+
+  /* Foreground  (contrast on --bg-0) */
+  --fg-1: #EEF1F6;   /* 17.6:1 */
+  --fg-2: #B8C0CC;   /* 11.0:1 */
+  --fg-3: #8892A0;   /*  6.3:1 — lowest level allowed for text */
+  --fg-4: #5D6674;   /*  3.3:1 — disabled / placeholder only */
+  --fg-5: #3E4653;   /*  decorative marks only */
+
+  /* Brand — brass */
+  --brand:       #E3A64A;  /* 9.4:1 on bg-0 */
+  --brand-hover: #EDB866;
+  --brand-press: #C98D33;
+  --brand-soft:  rgba(227,166,74,0.12);
+  --brand-line:  rgba(227,166,74,0.36);
+  --brand-fg:    #F2CF94;  /* brass text, wikilinks */
+
+  --accent:       var(--brand);
+  --accent-hover: var(--brand-hover);
+  --accent-press: var(--brand-press);
+  --accent-soft:  var(--brand-soft);
+  --accent-line:  var(--brand-line);
+  --accent-fg:    var(--brand-fg);
+
+  /* Semantic — desaturated. Warn shifts to orange so it never reads as brand. */
+  --success:      #3DCF8E;
+  --success-soft: rgba(61,207,142,0.12);
+  --warn:         #F08A4B;
+  --warn-soft:    rgba(240,138,75,0.12);
+  --danger:       #F26D6D;
+  --danger-soft:  rgba(242,109,109,0.12);
+  --info:         #6FA8FF;
+  --info-soft:    rgba(111,168,255,0.12);
+
+  --shadow-1: 0 1px 0 rgba(255,255,255,0.02) inset, 0 1px 2px rgba(0,0,0,0.40);
+  --shadow-2: 0 1px 0 rgba(255,255,255,0.03) inset, 0 4px 12px rgba(0,0,0,0.45);
+  --shadow-3: 0 1px 0 rgba(255,255,255,0.04) inset, 0 10px 28px rgba(0,0,0,0.55);
+  --bg-overlay: rgba(6,8,11,0.72);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-0:        #F6F7F9;
+  --bg-1:        #FBFBFC;
+  --surface-1:   #FFFFFF;
+  --surface-2:   #F1F3F6;
+  --surface-3:   #E8EBF0;
+  --surface-4:   #DFE3EA;
+
+  --line-1:      rgba(14,17,22,0.07);
+  --line-2:      rgba(14,17,22,0.12);
+  --line-3:      rgba(14,17,22,0.20);
+  --line-strong: rgba(14,17,22,0.32);
+
+  --fg-1: #0E1116;   /* 18.1:1 on #F6F7F9 */
+  --fg-2: #353D4A;   /* 10.6:1 */
+  --fg-3: #565F6D;   /*  6.1:1 */
+  --fg-4: #8A929E;   /*  disabled / placeholder only */
+  --fg-5: #B9BFC8;
+
+  --brand:       #8A5A12;  /* 6.2:1 on white; white text on it 6.2:1 */
+  --brand-hover: #9C6719;
+  --brand-press: #714A0E;
+  --brand-soft:  rgba(138,90,18,0.09);
+  --brand-line:  rgba(138,90,18,0.32);
+  --brand-fg:    #7A4F0F;
+
+  --success:      #1D7F54;
+  --success-soft: rgba(29,127,84,0.10);
+  --warn:         #B0520F;
+  --warn-soft:    rgba(176,82,15,0.10);
+  --danger:       #C23838;
+  --danger-soft:  rgba(194,56,56,0.09);
+  --info:         #2563C9;
+  --info-soft:    rgba(37,99,201,0.09);
+
+  --shadow-1: 0 1px 2px rgba(14,17,22,0.06);
+  --shadow-2: 0 4px 12px rgba(14,17,22,0.10);
+  --shadow-3: 0 10px 28px rgba(14,17,22,0.16);
+  --bg-overlay: rgba(14,17,22,0.40);
+}
+
+:root {
+  /* Type — system stacks, no downloads */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  --font-display: var(--font-sans);
+
+  --fs-12: 12px; --lh-12: 16px;
+  --fs-13: 13px; --lh-13: 18px;
+  --fs-14: 14px; --lh-14: 20px;
+  --fs-15: 15px; --lh-15: 22px;
+  --fs-16: 16px; --lh-16: 24px;
+  --fs-18: 18px; --lh-18: 26px;
+  --fs-20: 20px; --lh-20: 28px;
+  --fs-24: 24px; --lh-24: 32px;
+  --fs-28: 28px; --lh-28: 36px;
+  --fs-34: 34px; --lh-34: 40px;
+  --fs-44: 44px; --lh-44: 48px;
+  --fs-56: 56px; --lh-56: 60px;
+
+  --fw-regular: 400; --fw-medium: 500; --fw-semi: 600; --fw-bold: 700;
+  --tr-tight: -0.02em; --tr-snug: -0.01em; --tr-normal: 0; --tr-ucase: 0.08em; --tr-mono: 0;
+
+  /* 4px grid */
+  --sp-0: 0; --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px;
+  --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-12: 48px; --sp-16: 64px; --sp-20: 80px; --sp-24: 96px;
+
+  --rad-1: 4px; --rad-2: 6px; --rad-3: 8px; --rad-4: 10px; --rad-5: 14px; --rad-full: 999px;
+
+  --ring-focus: 0 0 0 2px var(--bg-0), 0 0 0 4px var(--accent);
+
+  --dur-1: 120ms; --dur-2: 180ms; --dur-3: 240ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --container: 1200px;
+  --container-narrow: 860px;
+  --nav-h: 56px;
+
+  /* Semantic aliases */
+  --bg: var(--bg-1);
+  --bg-elevated: var(--surface-1);
+  --text: var(--fg-1);
+  --text-muted: var(--fg-2);
+  --text-dim: var(--fg-3);
+  --text-faint: var(--fg-4);
+  --border: var(--line-2);
+  --border-soft: var(--line-1);
+  --border-loud: var(--line-3);
+}
+
+html, body {
+  margin: 0;
+  background: var(--bg-0);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  -webkit-font-smoothing: antialiased;
+}
+*, *::before, *::after { box-sizing: border-box; }
+a { color: var(--accent-fg); text-decoration: none; }
+a:hover { color: var(--accent-hover); }
+::selection { background: var(--accent-soft); }
+:focus-visible { outline: none; box-shadow: var(--ring-focus); }

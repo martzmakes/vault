@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vault Viewer</title>
+    <style>
+      <!--TOKENS-->
+      <!--STYLES-->
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+      }
+
+      body {
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      #app {
+        display: flex;
+        min-height: 100vh;
+        max-width: 100%;
+      }
+
+      #sidebar {
+        width: 260px;
+        min-width: 200px;
+        max-width: 320px;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        border-right: 1px solid var(--line-1);
+        background: var(--bg-1);
+        padding: 12px 8px;
+        overflow-y: auto;
+      }
+
+      body.sidebar-collapsed #sidebar {
+        display: none;
+      }
+
+      #main {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      #topbar {
+        height: 52px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 0 16px;
+        border-bottom: 1px solid var(--line-1);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .brand-name {
+        font-family: var(--font-mono);
+        font-weight: var(--fw-semi);
+        font-size: 15px;
+        color: var(--fg-1);
+      }
+
+      #sidebar-toggle {
+        font: inherit;
+        font-size: 13px;
+        color: var(--fg-2);
+        background: none;
+        border: 1px solid var(--line-2);
+        border-radius: var(--rad-2);
+        cursor: pointer;
+        padding: 2px 8px;
+        line-height: 1.5;
+        flex-shrink: 0;
+      }
+
+      #sidebar-toggle:hover {
+        background: var(--surface-1);
+      }
+
+      #status {
+        padding: 4px 16px;
+        font-size: 12px;
+        color: var(--fg-3);
+        min-height: 1em;
+      }
+
+      #status:empty {
+        padding: 0;
+        min-height: 0;
+      }
+
+      .placeholder {
+        color: var(--fg-3);
+      }
+
+      #content {
+        padding: 16px 20px 40px;
+        overflow-y: auto;
+      }
+
+      .note {
+        max-width: 720px;
+      }
+
+      .note-path {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--fg-3);
+        margin-bottom: 12px;
+        word-break: break-all;
+      }
+
+      .badge {
+        display: inline-block;
+        margin-left: 6px;
+        padding: 1px 6px;
+        border-radius: var(--rad-full);
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: var(--tr-ucase);
+        background: var(--surface-2);
+        color: var(--fg-3);
+      }
+
+      #actions {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .action {
+        font: inherit;
+        font-size: 12px;
+        color: var(--fg-2);
+        background: none;
+        border: 1px solid var(--line-2);
+        border-radius: var(--rad-2);
+        cursor: pointer;
+        padding: 2px 8px;
+        line-height: 1.5;
+      }
+
+      .action:hover {
+        background: var(--surface-1);
+      }
+
+      .action.primary {
+        color: var(--bg-0);
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+
+      .action:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+
+      #live {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: var(--tr-ucase);
+        color: var(--fg-3);
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      #live::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+
+      #live.paused::before {
+        background: var(--fg-3);
+      }
+
+      #notice {
+        margin: 8px 16px 0;
+        padding: 8px 12px;
+        border: 1px solid var(--line-2);
+        border-radius: var(--rad-2);
+        background: var(--surface-1);
+        font-size: 13px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      #notice[hidden] {
+        display: none;
+      }
+
+      .note.just-updated {
+        animation: updated-flash 1.2s ease-out;
+      }
+
+      @keyframes updated-flash {
+        from {
+          background: var(--surface-2);
+        }
+        to {
+          background: transparent;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .note.just-updated {
+          animation: none;
+        }
+      }
+
+      .editor {
+        max-width: 720px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .editor textarea {
+        width: 100%;
+        min-height: 60vh;
+        resize: vertical;
+        font-family: var(--font-mono);
+        font-size: 13px;
+        line-height: 1.55;
+        color: var(--fg-1);
+        background: var(--bg-1);
+        border: 1px solid var(--line-2);
+        border-radius: var(--rad-2);
+        padding: 12px;
+      }
+
+      .editor-bar {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .raw-resource {
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-family: var(--font-mono);
+        font-size: 13px;
+        background: var(--surface-1);
+        border: 1px solid var(--line-2);
+        border-radius: var(--rad-2);
+        padding: 12px;
+      }
+    </style>
+    <!--THEME-->
+  </head>
+  <body>
+    <div id="app">
+      <nav id="sidebar" aria-label="Vault folders"></nav>
+      <main id="main">
+        <header id="topbar">
+          <button type="button" id="sidebar-toggle" aria-label="Toggle folder tree" aria-pressed="false" aria-expanded="true">&#9776;</button>
+          <div class="brand">
+            <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--accent)"></rect><path d="M8.5 9.5 16 22.5 23.5 9.5" fill="none" stroke="var(--bg-0)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <span class="brand-name">vault</span>
+          </div>
+          <div id="breadcrumb" class="breadcrumb" aria-label="Note location"></div>
+          <div id="actions">
+            <span id="live" hidden title="Live: this note re-renders when it changes elsewhere">live</span>
+            <button type="button" class="action" id="ask" hidden title="Put this note in the chat composer">Ask</button>
+            <button type="button" class="action" id="edit" hidden>Edit</button>
+            <button type="button" class="action" id="refresh" title="Reload the note and folder tree" aria-label="Refresh">&#8635;</button>
+          </div>
+        </header>
+        <div id="notice" role="alert" hidden></div>
+        <div id="status" role="status" aria-live="polite"></div>
+        <div id="content"></div>
+      </main>
+    </div>
+    <!--SCRIPT-->
+  </body>
+</html>

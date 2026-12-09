@@ -1,0 +1,1203 @@
+/* ─────────────────────────────────────────────────────────────
+   Web app (/app/*) layout styles. Imported from main.ts alongside
+   app/shared/vault-tokens.css (variables) and app/shared/styles.css
+   (component recipes: .btn*, .input, .card, .chip*, .tree-row*,
+   .note-body, .breadcrumb, .icon-tile, ...) — this file only adds the
+   layout-level classes those recipes are placed into.
+
+   Source: design/vault/README.md "App shell" + "Screens" (sign-in flow,
+   screens a/c). Gaps the design doesn't cover (signed-out /app/, the
+   callback page's own failure state, loading/empty/error rows, and the
+   narrow-viewport collapse below the design's own 1080px floor) are
+   extended in this same token system — see docs/web-app.md.
+   ───────────────────────────────────────────────────────────── */
+
+/* ---------------------------------------------------------------
+   Sign-in prompt / callback screens (full page: topbar + centred column,
+   the same structural pattern as the OAuth Lambda pages in
+   src/oauth/pages.ts, just rendered client-side).
+   --------------------------------------------------------------- */
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--bg-0);
+}
+
+.screen-topbar {
+  height: 56px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px;
+}
+
+.screen-wordmark {
+  font-family: var(--font-mono);
+  font-weight: var(--fw-semi);
+  font-size: 15px;
+  color: var(--fg-1);
+}
+
+.screen-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.screen-col {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.screen-col h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: var(--fw-semi);
+  letter-spacing: var(--tr-tight);
+  color: var(--fg-1);
+}
+
+.screen-sub {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--fg-2);
+}
+
+.screen-hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--fg-3);
+  line-height: 1.5;
+}
+
+.screen-link {
+  color: var(--fg-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.screen-col > .btn {
+  width: 100%;
+}
+
+.callback-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  border: 1px solid var(--line-2);
+  border-radius: var(--rad-3);
+  background: var(--surface-1);
+}
+
+.callback-steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--line-1);
+  color: var(--fg-2);
+}
+
+.callback-steps li:last-child {
+  border-bottom: 0;
+}
+
+.callback-steps li.done {
+  color: var(--fg-1);
+}
+
+.callback-steps .step-check {
+  fill: none;
+  stroke: var(--success);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.callback-steps .step-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---------------------------------------------------------------
+   App Shell (signed-in): header 52px over a 260px / 1fr / 300px body.
+   --------------------------------------------------------------- */
+
+.shell {
+  height: 100vh;
+  display: grid;
+  grid-template-rows: 52px 1fr;
+  background: var(--bg-0);
+  color: var(--fg-1);
+}
+
+.shell-header {
+  display: grid;
+  grid-template-columns: 260px 1fr 300px;
+  align-items: center;
+  border-bottom: 1px solid var(--line-1);
+  min-width: 0;
+}
+
+.shell-header-cell {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.shell-header-left {
+  gap: 10px;
+  padding: 0 16px;
+}
+
+.tree-toggle {
+  display: none;
+  flex-shrink: 0;
+  font: inherit;
+  font-size: 13px;
+  color: var(--fg-2);
+  background: none;
+  border: 1px solid var(--line-2);
+  border-radius: var(--rad-2);
+  cursor: pointer;
+  padding: 3px 8px;
+  line-height: 1.5;
+}
+
+.shell-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.shell-brand-name {
+  font-family: var(--font-mono);
+  font-weight: var(--fw-semi);
+  font-size: 15px;
+  color: var(--fg-1);
+}
+
+.shell-header-center {
+  justify-content: center;
+  padding: 0 24px;
+}
+
+.shell-search {
+  width: 100%;
+  max-width: 560px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  background: var(--surface-1);
+  border: 1px solid var(--line-2);
+  border-radius: var(--rad-2);
+  color: var(--fg-3);
+}
+
+.shell-search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.shell-search-icon {
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.shell-search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  color: var(--fg-1);
+}
+
+.shell-search-input::placeholder {
+  color: var(--fg-3);
+}
+
+.shell-search-modes {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.search-mode {
+  border: 0;
+  cursor: pointer;
+}
+
+/* Two class names beat shared/styles.css's single-class `.chip { display:inline-flex }`, which is bundled after this file. */
+.shell-search .search-mode-cycle {
+  display: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.shell-search-kbd {
+  flex-shrink: 0;
+}
+
+.shell-header-right {
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 0 16px;
+}
+
+.status-line {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--fg-3);
+  white-space: nowrap;
+}
+
+.status-line[data-state="synced"] {
+  color: var(--success);
+}
+
+.status-line[data-state="indexing"] {
+  color: var(--warn);
+}
+
+.status-line[data-state="error"] {
+  color: var(--danger);
+}
+
+.account {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.account-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  border: 1px solid var(--line-2);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: var(--fw-semi);
+  color: var(--fg-2);
+  cursor: pointer;
+}
+
+/* Shared dropdown-menu look for the account menu and the vault switcher's
+   menu (app/web/shell.ts wireAccountMenu/wireVaultSwitcher): both are a
+   small absolutely-positioned panel hanging off a header button. */
+.popover-menu {
+  position: absolute;
+  right: 0;
+  top: 36px;
+  min-width: 128px;
+  background: var(--surface-1);
+  border: 1px solid var(--line-2);
+  border-radius: var(--rad-2);
+  box-shadow: var(--shadow-2);
+  padding: 4px;
+  z-index: 20;
+}
+
+.popover-menu-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 6px 10px;
+  font-size: 13px;
+  color: var(--fg-2);
+  font: inherit;
+  cursor: pointer;
+  border-radius: var(--rad-1);
+}
+
+.popover-menu-item:hover {
+  background: var(--surface-2);
+  color: var(--fg-1);
+}
+
+.vault-switcher {
+  position: relative;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.vault-switcher-button {
+  display: inline-flex;
+  align-items: center;
+  max-width: 180px;
+  height: 26px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--fg-2);
+  background: none;
+  border: 1px solid var(--line-2);
+  border-radius: var(--rad-2);
+  cursor: pointer;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.vault-switcher-button:hover {
+  color: var(--fg-1);
+  border-color: var(--line-1);
+}
+
+.vault-menu {
+  /* The switcher sits at the left of the header, so its menu hangs from the
+     button's left edge (the shared popover's right: 0 would push it off the
+     left of a phone screen) and never grows wider than the viewport. */
+  left: 0;
+  right: auto;
+  min-width: 180px;
+  max-width: min(320px, calc(100vw - 16px));
+}
+
+.vault-menu-item {
+  overflow-wrap: anywhere;
+}
+
+.vault-menu-separator {
+  height: 1px;
+  margin: 4px 2px;
+  background: var(--line-1);
+}
+
+.badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: var(--rad-full);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: var(--tr-ucase);
+  background: var(--surface-2);
+  color: var(--fg-3);
+}
+
+.shell-body {
+  display: grid;
+  grid-template-columns: 260px 1fr 300px;
+  min-height: 0;
+}
+
+.shell-tree {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line-1);
+  min-height: 0;
+}
+
+.shell-tree-header {
+  flex: none;
+  padding: 8px 8px 4px;
+}
+
+.shell-tree-new {
+  width: 100%;
+  justify-content: flex-start;
+  height: 30px;
+  font-size: 13px;
+}
+
+.view-switcher {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.view-link {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 9px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--fg-2);
+  border: 1px solid var(--line-2);
+  background: var(--surface-2);
+  border-radius: var(--rad-1);
+  cursor: pointer;
+}
+
+.view-link:hover {
+  color: var(--fg-1);
+}
+
+.view-link[aria-current="page"] {
+  color: var(--accent-fg);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.tree-rows {
+  flex: 1;
+  overflow: auto;
+  padding: 4px 8px 12px;
+}
+
+.shell-main {
+  overflow: auto;
+  padding: 40px 40px 80px;
+}
+
+.shell-main > * {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.shell-rail {
+  border-left: 1px solid var(--line-1);
+  overflow: auto;
+  padding: 16px;
+}
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.rail-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rail-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.rail-count {
+  color: var(--fg-3);
+}
+
+.rail-row {
+  font-size: 13px;
+  color: var(--fg-3);
+  padding: 4px 0;
+}
+
+.rail-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--rad-2);
+  background: var(--surface-1);
+  font: inherit;
+  cursor: pointer;
+}
+
+.rail-card:hover {
+  border-color: var(--line-3);
+}
+
+.rail-card-title {
+  font-size: 13px;
+  color: var(--fg-1);
+}
+
+.rail-link {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 26px;
+  font-size: 13px;
+  color: var(--accent-fg);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.rail-link-unresolved {
+  color: var(--fg-3);
+  cursor: default;
+}
+
+.rail-unresolved-tag {
+  margin-left: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--fg-4);
+}
+
+.rail-related-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 30px;
+  font-size: 13px;
+  color: var(--fg-2);
+  background: none;
+  border: 0;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.rail-related-title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rail-score {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--fg-3);
+}
+
+/* ---------------------------------------------------------------
+   Note view (Browse)
+   --------------------------------------------------------------- */
+
+.note-view {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.note-heading-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.note-heading-row h1 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: var(--fw-semi);
+  letter-spacing: var(--tr-tight);
+  color: var(--fg-1);
+}
+
+.note-toolbar {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+  padding-top: 4px;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.frontmatter-details summary {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--fg-3);
+  margin-bottom: 8px;
+}
+
+.view-error,
+.view-placeholder {
+  max-width: 480px;
+}
+
+.view-error h2,
+.view-placeholder h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.view-error-path {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--fg-3);
+  word-break: break-all;
+}
+
+.view-error-code {
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+/* ---------------------------------------------------------------
+   File view (attachments)
+   --------------------------------------------------------------- */
+
+.file-view {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.file-meta {
+  grid-template-columns: max-content 1fr;
+  max-width: 480px;
+}
+
+.file-preview-wrap {
+  max-width: 100%;
+}
+
+.file-preview-media {
+  max-width: 100%;
+  max-height: 70vh;
+  border-radius: var(--rad-3);
+  border: 1px solid var(--line-1);
+}
+
+iframe.file-preview-media {
+  width: 100%;
+  height: 70vh;
+}
+
+.file-no-preview {
+  color: var(--fg-4);
+}
+
+/* ---------------------------------------------------------------
+   Editor (edit/new routes)
+   --------------------------------------------------------------- */
+
+.edit-view {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.editor-textarea {
+  width: 100%;
+  min-height: 60vh;
+  resize: vertical;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 14px;
+  overflow: hidden;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-error {
+  margin: 0;
+  font-size: 13px;
+  color: var(--danger);
+}
+
+.editor-skeleton {
+  height: 60vh;
+}
+
+/* ---------------------------------------------------------------
+   Search view (search_text / semantic_search)
+   --------------------------------------------------------------- */
+
+.search-view {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.search-status,
+.search-empty {
+  margin: 0;
+  font-size: 14px;
+  color: var(--fg-3);
+}
+
+/* ---------------------------------------------------------------
+   Tags / tag-notes views (list_tags / list_notes?tag=)
+   --------------------------------------------------------------- */
+
+.view-title {
+  margin: 0 0 16px;
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: var(--fw-semi);
+  letter-spacing: var(--tr-tight);
+  color: var(--fg-1);
+}
+
+.tag-group {
+  margin-bottom: 12px;
+}
+
+.tag-group-title {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: var(--fw-semi);
+  color: var(--fg-2);
+}
+
+.tag-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--fg-3);
+}
+
+.load-more {
+  margin-top: 12px;
+}
+
+/* ---------------------------------------------------------------
+   Tasks view (list_tasks / complete_task)
+   --------------------------------------------------------------- */
+
+.tasks-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tasks-folder {
+  max-width: 280px;
+}
+
+.task-note {
+  margin-bottom: 12px;
+}
+
+.task-note-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.task-note-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: var(--fw-semi);
+  color: var(--fg-1);
+  cursor: pointer;
+}
+
+.task-heading {
+  margin: 10px 0 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: var(--tr-ucase);
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+.task-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  cursor: pointer;
+}
+
+.task-row input[type="checkbox"] {
+  flex-shrink: 0;
+}
+
+.task-done .task-text {
+  text-decoration: line-through;
+  color: var(--fg-3);
+}
+
+.task-row-error {
+  font-size: 12px;
+  color: var(--danger);
+}
+
+/* ---------------------------------------------------------------
+   Account view (get_usage / list_clients)
+   --------------------------------------------------------------- */
+
+.account-view .card {
+  margin-bottom: 16px;
+}
+
+.account-dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 16px;
+  margin: 12px 0 16px;
+}
+
+.account-dl dt {
+  color: var(--fg-3);
+  font-size: 13px;
+}
+
+.account-dl dd {
+  margin: 0;
+  color: var(--fg-1);
+  font-size: 13px;
+}
+
+.usage-row {
+  margin: 14px 0;
+}
+
+.usage-row-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--fg-2);
+}
+
+.usage-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--fg-3);
+}
+
+.usage-track {
+  height: 8px;
+  border-radius: var(--rad-full);
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.usage-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: var(--rad-full);
+}
+
+.client-row {
+  padding: 10px 0;
+  border-top: 1px solid var(--line-1);
+}
+
+.client-row:first-of-type {
+  border-top: 0;
+}
+
+.client-row-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.client-name {
+  font-weight: var(--fw-semi);
+  color: var(--fg-1);
+}
+
+.client-meta {
+  font-size: 12px;
+  color: var(--fg-3);
+}
+
+.vault-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line-1);
+}
+
+.vault-row:first-of-type {
+  border-top: 0;
+}
+
+.vault-name {
+  font-weight: var(--fw-semi);
+  color: var(--fg-1);
+}
+
+.vault-meta {
+  font-size: 12px;
+  color: var(--fg-3);
+}
+
+.account-note {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--fg-3);
+}
+
+.vault-row-export {
+  margin-left: auto;
+}
+
+.vaults-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-1);
+}
+
+/* ---------------------------------------------------------------
+   Jobs card (import/export — app/web/views/account.ts)
+   --------------------------------------------------------------- */
+
+.jobs-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.job-row {
+  padding: 10px 0;
+  border-top: 1px solid var(--line-1);
+}
+
+.job-row:first-of-type {
+  border-top: 0;
+}
+
+.job-row-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.job-type {
+  font-weight: var(--fw-semi);
+  color: var(--fg-1);
+  text-transform: capitalize;
+}
+
+.job-meta {
+  font-size: 12px;
+  color: var(--fg-3);
+  margin-left: auto;
+}
+
+.job-counts {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--fg-2);
+}
+
+.job-progress {
+  height: 6px;
+  margin: 8px 0 0;
+  border-radius: var(--rad-full);
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.job-progress-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: var(--rad-full);
+  transition: width var(--dur-1) var(--ease-out);
+}
+
+.job-row [data-testid="download-export"] {
+  margin-top: 8px;
+}
+
+/* ---------------------------------------------------------------
+   Loading skeleton
+   --------------------------------------------------------------- */
+
+.skeleton-block {
+  background: var(--surface-2);
+  border-radius: var(--rad-2);
+  animation: vault-skeleton-pulse 1.2s ease-in-out infinite;
+}
+
+.skeleton-breadcrumb {
+  width: 220px;
+  height: 14px;
+}
+
+.skeleton-title {
+  width: 320px;
+  height: 30px;
+  margin: 8px 0;
+}
+
+.skeleton-line {
+  width: 100%;
+  height: 14px;
+}
+
+@keyframes vault-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Narrow layout (below the design's own 1080px floor): the rail stacks
+   under the note, and the folder tree becomes a slide-over panel toggled
+   by the header button instead of a persistent 260px column.
+   --------------------------------------------------------------- */
+
+@media (max-width: 1079px) {
+  .shell-header,
+  .shell-body {
+    grid-template-columns: 1fr;
+  }
+
+  .shell-header {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .shell-header-center {
+    padding: 0 12px;
+  }
+
+  .tree-toggle {
+    display: inline-flex;
+  }
+
+  .shell-body {
+    display: block;
+    overflow: auto;
+  }
+
+  .shell-tree {
+    position: fixed;
+    top: 52px;
+    left: 0;
+    bottom: 0;
+    width: 260px;
+    background: var(--bg-0);
+    box-shadow: var(--shadow-3);
+    transform: translateX(-100%);
+    transition: transform var(--dur-2) var(--ease-out);
+    z-index: 15;
+  }
+
+  .shell.tree-open .shell-tree {
+    transform: translateX(0);
+  }
+
+  .shell-main {
+    border-right: 0;
+  }
+
+  .shell-rail {
+    border-left: 0;
+    border-top: 1px solid var(--line-1);
+  }
+}
+
+@media (max-width: 639px) {
+  .shell-search-kbd {
+    display: none;
+  }
+
+  .shell-search-modes .search-mode {
+    display: none;
+  }
+
+  .shell-search .search-mode-cycle {
+    display: inline-flex;
+  }
+
+  .note-heading-row {
+    flex-direction: column;
+  }
+
+  .task-row,
+  .view-link,
+  .tag-chip,
+  .tasks-controls .chip {
+    min-height: 44px;
+  }
+
+  [data-testid="export-vault"],
+  [data-testid="import-zip"],
+  [data-testid="download-export"],
+  [data-testid="upload-file"],
+  [data-testid="file-download"],
+  [data-testid="file-delete"] {
+    min-height: 44px;
+  }
+
+  .tree-row.attachment {
+    min-height: 44px;
+  }
+
+  .tags-view .chip-row,
+  .tasks-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .account-dl {
+    grid-template-columns: 1fr;
+  }
+
+  /* The wordmark is the first thing to go under 640px: the vault switcher
+     needs the room, and the mark icon alone is still a working "go home"
+     link (shell.ts's wireBrand). */
+  .shell-brand-name {
+    display: none;
+  }
+
+  .vault-switcher-button {
+    max-width: 7rem;
+  }
+
+  .vault-menu-item {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+}

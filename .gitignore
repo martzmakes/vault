@@ -1,0 +1,10 @@
+node_modules
+cdk.out*
+dist
+*.js.map
+.env
+.superpowers
+.DS_Store
+coverage
+cdk.context.json
+cdk-outputs.json

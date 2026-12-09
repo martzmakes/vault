@@ -1,0 +1,274 @@
+/* ─────────────────────────────────────────────────────────────
+   Docs page (`/docs/`) layout styles. Imported from app/docs/main.ts
+   alongside app/shared/vault-tokens.css (variables) and
+   app/shared/styles.css (component recipes: .btn*, .card, .chip,
+   .eyebrow). The marketing page at `/` no longer uses this file: it has
+   its own fixed-look stylesheet, app/landing/home.css (2026-12 redesign).
+   ───────────────────────────────────────────────────────────── */
+
+html,
+body {
+  margin: 0;
+  background: var(--bg-0);
+  color: var(--fg-1);
+  font-family: var(--font-sans);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.shell {
+  width: min(1200px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+/* Nav */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: var(--nav-h, 56px);
+  border-bottom: 1px solid var(--line-1);
+  background: var(--bg-overlay);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.nav-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--fg-1);
+}
+
+.brand-word {
+  font-family: var(--font-mono);
+  font-weight: var(--fw-semi);
+  font-size: 16px;
+  letter-spacing: var(--tr-tight);
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+  margin-left: auto;
+  align-items: center;
+  font-size: 14px;
+}
+
+.nav-links a {
+  color: var(--fg-2);
+}
+.nav-links a:hover {
+  color: var(--fg-1);
+}
+
+.theme-toggle {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--line-2);
+  border-radius: var(--rad-2);
+}
+.theme-toggle:hover {
+  border-color: var(--line-3);
+  color: var(--fg-1);
+}
+
+.nav-signin {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+/* Section scaffolding */
+
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 640px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.2;
+  font-weight: var(--fw-semi);
+  letter-spacing: var(--tr-tight);
+}
+
+.section-lede {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--fg-2);
+}
+
+.tool-id {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent-fg);
+}
+
+.connect-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+}
+
+.connect-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.connect-card:hover {
+  border-color: var(--line-3);
+}
+
+.connect-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.connect-card-name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: var(--fw-semi);
+}
+
+.connect-card-kind {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--fg-3);
+}
+
+.connect-card-where {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--fg-3);
+}
+
+.connect-cmd {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--fg-1);
+  white-space: nowrap;
+  overflow-x: auto;
+}
+
+/* Footer */
+
+.footer-inner {
+  padding: clamp(48px, 7vw, 96px) 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-credit {
+  font-size: 13px;
+  color: var(--fg-3);
+}
+
+.footer-credit-mono {
+  font-family: var(--font-mono);
+  font-weight: var(--fw-semi);
+  color: var(--fg-2);
+}
+
+.footer-blink {
+  color: var(--bg-0);
+  background: var(--info);
+  animation: mm-blink 1.1s steps(1) infinite;
+}
+
+@keyframes mm-blink {
+  0% {
+    background: var(--info);
+    color: var(--bg-0);
+  }
+  50% {
+    background: transparent;
+    color: inherit;
+  }
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  font-size: 14px;
+}
+
+.footer-nav a {
+  color: var(--fg-2);
+}
+.footer-nav a:hover {
+  color: var(--fg-1);
+}
+
+/* Narrow viewports: nav links collapse first, sign-in stays reachable */
+@media (max-width: 640px) {
+  .nav-links {
+    display: none;
+  }
+}
+
+/* Anchored sections land below the sticky nav instead of under it. */
+section[id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
+
+/* Docs page (`/docs/`) section layout. */
+
+.docs-section {
+  padding: 40px 0;
+  border-top: 1px solid var(--line-1);
+}
+
+.docs-table-wrap {
+  overflow-x: auto;
+}
+
+.docs-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.docs-table th,
+.docs-table td {
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line-1);
+  vertical-align: top;
+}
+
+.docs-list li {
+  margin: 6px 0;
+}
+
+.docs-card {
+  margin-top: 12px;
+}

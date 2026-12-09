@@ -1,0 +1,545 @@
+/* ─────────────────────────────────────────────────────────────
+   Vault shared component styles — recipes from design/vault/README.md
+   "Design-system components" and the App Shell screen. Pure classes (no
+   ids): reused by the vault-viewer MCP App and, eventually, the web app.
+   Assumes app/shared/vault-tokens.css is loaded first.
+   ───────────────────────────────────────────────────────────── */
+
+/* Buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--rad-2);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: var(--fw-semi);
+  cursor: pointer;
+  transition: background var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--bg-0);
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: var(--surface-1);
+  color: var(--fg-1);
+  border: 1px solid var(--line-2);
+}
+.btn-secondary:hover {
+  border-color: var(--line-3);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--fg-2);
+}
+.btn-ghost:hover {
+  color: var(--fg-1);
+  background: var(--surface-1);
+}
+
+.btn-danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border: 1px solid var(--danger);
+}
+
+.btn[disabled] {
+  background: var(--surface-1);
+  color: var(--fg-4);
+  border: 1px solid var(--line-1);
+  cursor: not-allowed;
+}
+
+/* Inputs */
+
+.input {
+  height: 40px;
+  padding: 0 12px;
+  background: var(--surface-1);
+  border: 1px solid var(--line-2);
+  border-radius: var(--rad-2);
+  color: var(--fg-1);
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+.input:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.input.error {
+  border-color: var(--danger);
+}
+
+.label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: var(--fw-medium);
+  color: var(--fg-2);
+}
+
+/* Card */
+
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--line-2);
+  border-radius: var(--rad-3);
+  padding: 20px;
+}
+
+/* Chips */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--fg-2);
+  border: 1px solid var(--line-2);
+  background: var(--surface-2);
+  border-radius: var(--rad-1);
+  padding: 2px 7px;
+}
+
+.chip-accent {
+  color: var(--accent-fg);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.chip-success {
+  color: var(--success);
+  background: var(--success-soft);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: var(--tr-ucase);
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+.kbd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--rad-1);
+  padding: 1px 5px;
+}
+
+.icon-tile {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--rad-3);
+  display: grid;
+  place-items: center;
+  background: var(--surface-1);
+}
+.icon-tile.warn {
+  color: var(--warn);
+  background: var(--warn-soft);
+}
+.icon-tile.danger {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+/* Citation (search_text / semantic_search results) */
+
+.citation {
+  border: 1px solid var(--line-2);
+  border-radius: var(--rad-2);
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.citation.primary {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+.citation .citation-index {
+  color: var(--accent-fg);
+}
+.citation .citation-path {
+  color: var(--fg-1);
+}
+.citation .citation-heading {
+  color: var(--fg-3);
+}
+.citation .citation-excerpt {
+  border-left: 2px solid var(--accent-line);
+  padding-left: 10px;
+  margin-top: 6px;
+  font-size: 13px;
+  font-family: var(--font-sans);
+  color: var(--fg-2);
+}
+
+/* Folder tree rows (App Shell left rail) */
+
+.tree-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  height: 28px;
+  padding-left: calc(8px + var(--depth, 0) * 14px);
+  padding-right: 8px;
+  border: 0;
+  border-radius: var(--rad-1);
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  text-align: left;
+  color: var(--fg-2);
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.tree-row.folder {
+  color: var(--fg-1);
+}
+
+.tree-row:hover {
+  background: var(--surface-1);
+}
+
+.tree-row.active {
+  background: var(--surface-2);
+  color: var(--fg-1);
+}
+
+.tree-row.empty {
+  color: var(--fg-4);
+  cursor: default;
+}
+.tree-row.empty:hover {
+  background: none;
+}
+
+.tree-caret {
+  flex-shrink: 0;
+  width: 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--fg-4);
+  text-align: center;
+}
+
+.tree-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* An attachment row (attachments): same row recipe as a note, just a
+   touch dimmer, with the paperclip glyph given a little breathing room
+   before the filename via a non-breaking space in the markup. */
+.tree-row.attachment {
+  color: var(--fg-3);
+}
+.tree-row.attachment .tree-label {
+  word-spacing: 2px;
+}
+
+/* Note body typography (App Shell main column) */
+
+.note-body h1,
+.note-body h2,
+.note-body h3,
+.note-body h4,
+.note-body h5,
+.note-body h6 {
+  margin: 16px 0 0;
+  font-weight: var(--fw-semi);
+  line-height: 1.25;
+  color: var(--fg-1);
+}
+
+.note-body h1 {
+  margin-top: 0;
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: var(--tr-tight);
+}
+
+.note-body h2 {
+  font-size: 20px;
+  letter-spacing: var(--tr-snug);
+}
+
+.note-body h3,
+.note-body h4,
+.note-body h5,
+.note-body h6 {
+  font-size: 16px;
+}
+
+.note-body .heading-target {
+  background: var(--accent-soft);
+  padding: 4px 8px;
+  margin-left: -8px;
+  border-radius: var(--rad-1);
+}
+
+.note-body p {
+  margin: 0.6em 0;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--fg-2);
+}
+
+.note-body ul,
+.note-body ol {
+  margin: 0.6em 0;
+  padding-left: 20px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--fg-2);
+}
+
+.note-body blockquote {
+  margin: 0.6em 0;
+  padding: 4px 0 4px 16px;
+  border-left: 2px solid var(--line-3);
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--fg-2);
+}
+
+.note-body pre {
+  margin: 0.6em 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--fg-2);
+  background: var(--surface-1);
+  border: 1px solid var(--line-2);
+  border-radius: var(--rad-2);
+  padding: 12px 14px;
+  overflow-x: auto;
+}
+
+.note-body code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--surface-2);
+  border-radius: var(--rad-1);
+  padding: 0.1em 0.35em;
+}
+
+.note-body pre code {
+  background: none;
+  padding: 0;
+}
+
+.note-body .wikilink,
+.note-body .md-link {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  color: var(--accent-fg);
+  border-bottom: 1px solid var(--accent-line);
+  text-decoration: none;
+}
+
+/* An inline image embed (attachments): no border/background of its own —
+   it's meant to read as part of the note's content, not as a chip. */
+.note-body .embed-image,
+.embed-image {
+  display: block;
+  max-width: 100%;
+  border-radius: var(--rad-3);
+  margin: 4px 0;
+}
+
+/* A non-image attachment embed, or a plain wikilink to an attachment
+   (attachments): a clickable chip-styled button, since both now
+   navigate to the file route instead of sitting inert. */
+.note-body .attachment-link,
+.attachment-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: 0;
+  color: var(--fg-2);
+  background: var(--surface-2);
+  border-radius: var(--rad-1);
+  padding: 2px 8px;
+  font: inherit;
+  font-size: 0.9em;
+  cursor: pointer;
+}
+.note-body .attachment-link:hover,
+.attachment-link:hover {
+  background: var(--surface-3);
+  color: var(--fg-1);
+}
+
+/* Frontmatter table */
+
+table.frontmatter {
+  border-collapse: collapse;
+  margin-bottom: 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+table.frontmatter th,
+table.frontmatter td {
+  border: 1px solid var(--line-2);
+  padding: 4px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+table.frontmatter th {
+  color: var(--fg-3);
+  font-weight: var(--fw-semi);
+  white-space: nowrap;
+}
+table.frontmatter td {
+  color: var(--fg-2);
+}
+
+/* Breadcrumb */
+
+.breadcrumb {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--fg-3);
+  word-break: break-word;
+  min-height: 1.4em;
+}
+
+/* Dialogs (confirm / prompt / etag-conflict) — native <dialog>, shown via
+   showModal(); the card recipe (.card) supplies the surface, border and
+   radius, this just sizes and positions it and styles its own ::backdrop. */
+
+.dialog {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  max-width: calc(100vw - 32px);
+}
+
+.dialog::backdrop {
+  background: var(--bg-overlay);
+}
+
+.dialog-card {
+  width: 420px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dialog-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: var(--fw-semi);
+  color: var(--fg-1);
+}
+
+.dialog-body {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--fg-2);
+}
+
+.dialog-etag {
+  margin: 0;
+  font-size: 12px;
+  color: var(--fg-3);
+}
+
+.dialog-etag code {
+  font-family: var(--font-mono);
+  color: var(--fg-1);
+}
+
+.dialog-error {
+  margin: 0;
+  font-size: 13px;
+  color: var(--danger);
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* Search result row (search_text / semantic_search — app/web/views/search.ts) */
+
+.result-row {
+  padding: 12px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--rad-2);
+  cursor: pointer;
+}
+
+.result-row:hover {
+  background: var(--surface-1);
+  border-color: var(--line-3);
+}
+
+.result-row-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.result-row-path {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--fg-1);
+}
+
+.result-row-heading {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--fg-3);
+}
+
+.result-row-score {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-fg);
+}
+
+.result-row-excerpt {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--fg-2);
+}
+
+.result-row-excerpt mark {
+  background: var(--accent-soft);
+  color: var(--accent-fg);
+  border-radius: 2px;
+}
+
